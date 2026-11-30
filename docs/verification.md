@@ -54,14 +54,21 @@ paths are replaced by `<synthetic-demo>`; command output is otherwise retained.
 
 ## Scope of the read-only guarantee
 
-Planning performs no write, mkdir, link, unlink, rename, content read or timestamp
-update. Tests verify unchanged file metadata and directory modification time.
+Planning performs no write, mkdir, link, unlink, rename, content read or explicit
+timestamp update. Tests verify unchanged file metadata and directory modification time.
 An operating system can update directory access time on enumeration; an absolute
 cross-filesystem promise of unchanged access metadata would be inaccurate.
 
 ## CI
 
-`.github/workflows/ci.yml` runs lint, formatting, all tests with statement and
-branch coverage, source/wheel builds, and the clean installed-wheel synthetic
-exercise on Ubuntu with Python 3.12. Exact commit and successful run links are
-recorded in [project-report.md](project-report.md) after remote verification.
+[GitHub Actions run 46448884261](https://github.com/davidkairu1999/002-intelligent-file-organizer/actions/runs/46448884261)
+succeeded for published implementation commit
+`73ed4219bdeed116cca2f89b95b65abd47b59498`. Ubuntu with Python 3.12.16
+passed all 64 tests with the same measured coverage (97.35% combined). Lint,
+formatting, source/wheel builds, and clean installed-wheel verification also
+passed. The public repository default branch is `main`; its owner and exact
+remote commit were independently verified using GitHub CLI/API reads.
+
+The workflow retains distribution and coverage artifacts. Ecosystem publication
+evidence and final report provenance are recorded in
+[project-report.md](project-report.md).
