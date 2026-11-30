@@ -1,0 +1,99 @@
+Synthetic demonstration; every input was generated for this run.
+BEFORE
+.hidden
+Documents/
+Documents/CONFLICT.TXT
+README
+backup.zip
+clip.mp4
+conflict.txt
+music.mp3
+nested/
+nested/keep.txt
+photo.JPG
+report.pdf
+script.py
+
+$ file-organizer plan <synthetic-demo>
+PLAN — No files changed
+
+'backup.zip' -> Archives/'backup.zip' [Archives]
+'clip.mp4' -> Videos/'clip.mp4' [Videos]
+'music.mp3' -> Audio/'music.mp3' [Audio]
+'photo.JPG' -> Images/'photo.JPG' [Images]
+'README' -> Other/'README' [Other]
+'report.pdf' -> Documents/'report.pdf' [Documents]
+'script.py' -> Code/'script.py' [Code]
+SKIP '.hidden': Hidden entry.
+SKIP 'conflict.txt': Destination filename collision (case-insensitive).
+SKIP 'Documents': Existing directory.
+SKIP 'nested': Existing directory.
+
+Planned moves: 7
+Skipped: 4
+Exit code: 0
+
+$ file-organizer apply <synthetic-demo>
+usage: file-organizer [-h] [--version] {plan,apply} ...
+file-organizer: error: apply requires --yes; inspect the directory with plan first
+Exit code: 2
+
+$ file-organizer apply <synthetic-demo> --yes
+MOVED 'backup.zip' -> Archives/'backup.zip'
+MOVED 'clip.mp4' -> Videos/'clip.mp4'
+MOVED 'music.mp3' -> Audio/'music.mp3'
+MOVED 'photo.JPG' -> Images/'photo.JPG'
+MOVED 'README' -> Other/'README'
+MOVED 'report.pdf' -> Documents/'report.pdf'
+MOVED 'script.py' -> Code/'script.py'
+SKIP '.hidden': Hidden entry.
+SKIP 'conflict.txt': Destination filename collision (case-insensitive).
+SKIP 'Documents': Existing directory.
+SKIP 'nested': Existing directory.
+
+Moved: 7
+Skipped: 4
+Failures: 0
+Partial operations: 0
+Exit code: 0
+
+$ file-organizer apply <synthetic-demo> --yes
+SKIP '.hidden': Hidden entry.
+SKIP 'Archives': Existing directory.
+SKIP 'Audio': Existing directory.
+SKIP 'Code': Existing directory.
+SKIP 'conflict.txt': Destination filename collision (case-insensitive).
+SKIP 'Documents': Existing directory.
+SKIP 'Images': Existing directory.
+SKIP 'nested': Existing directory.
+SKIP 'Other': Existing directory.
+SKIP 'Videos': Existing directory.
+
+Moved: 0
+Skipped: 10
+Failures: 0
+Partial operations: 0
+Exit code: 0
+
+AFTER
+.hidden
+Archives/
+Archives/backup.zip
+Audio/
+Audio/music.mp3
+Code/
+Code/script.py
+Documents/
+Documents/CONFLICT.TXT
+Documents/report.pdf
+Images/
+Images/photo.JPG
+Other/
+Other/README
+Videos/
+Videos/clip.mp4
+conflict.txt
+nested/
+nested/keep.txt
+
+PASS: seven content hashes preserved; collision, hidden file and nested data unchanged.

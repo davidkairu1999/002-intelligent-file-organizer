@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intelligent-file-organizer"
+version = "1.0.0"
+description = "A safety-first file organizer with read-only plans and no-clobber execution."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "David Kairu"}]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/davidkairu1999/002-intelligent-file-organizer"
+
+[project.scripts]
+file-organizer = "file_organizer.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "ruff==0.17.6",
+  "build==1.6.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = ["file_organizer"]
+
+[tool.coverage.report]
+show_missing = true
+precision = 2
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+extend-exclude = [".qa", ".wheel-venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
